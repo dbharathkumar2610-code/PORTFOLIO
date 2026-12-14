@@ -1,7 +1,16 @@
 {
   "version": 1,
-  "updatedAt": 0,
-  "evU": [],
+  "updatedAt": 1797252890494,
+  "evU": [
+    {
+      "t": "FUSION-2026-HACKATHON",
+      "c": "KPRIET",
+      "r": "2ND PLACE",
+      "y": "2026",
+      "d": "",
+      "img": "uploads/ev-1797252889183-mpmqkf.jpg"
+    }
+  ],
   "dEv": [],
   "ctU": [],
   "dCt": [],
