@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797909816892,
+  "updatedAt": 1797910665502,
   "evU": [
     {
       "t": "FUSION-2026-HACKATHON",
@@ -12,7 +12,14 @@
     }
   ],
   "dEv": [],
-  "ctU": [],
+  "ctU": [
+    {
+      "n": "Google ads video certificate",
+      "r": "Google Ads video",
+      "d": "",
+      "img": "uploads/ct-1797910664385-v7z65z.jpg"
+    }
+  ],
   "dCt": [],
   "ph": {},
   "pU": [
