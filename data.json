@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797252956367,
+  "updatedAt": 1797909816892,
   "evU": [
     {
       "t": "FUSION-2026-HACKATHON",
@@ -15,7 +15,16 @@
   "ctU": [],
   "dCt": [],
   "ph": {},
-  "pU": [],
+  "pU": [
+    {
+      "t": "hostel management system",
+      "c": "",
+      "y": "2026",
+      "r": "completed",
+      "d": "",
+      "u": "https://dbharathkumar2610-code.github.io/Hostel-Attendance-System/"
+    }
+  ],
   "pD": [],
   "ov": {}
 }
