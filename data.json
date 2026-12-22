@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797910665502,
+  "updatedAt": 1797910730226,
   "evU": [
     {
       "t": "FUSION-2026-HACKATHON",
@@ -18,6 +18,12 @@
       "r": "Google Ads video",
       "d": "",
       "img": "uploads/ct-1797910664385-v7z65z.jpg"
+    },
+    {
+      "n": "Aws cloud practitioner Essentials",
+      "r": "AWS",
+      "d": "",
+      "img": "uploads/ct-1797910729106-rwdov7.jpg"
     }
   ],
   "dCt": [],
