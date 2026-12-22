@@ -463,8 +463,8 @@ let last=scrollY,vel=0;
  root.style.setProperty("--sk",Math.max(-6,Math.min(6,vel*.12))+"deg");
  sc.forEach(e=>{const b=e.getBoundingClientRect();if(b.bottom<-120||b.top>vh+120)return;e.style.setProperty("--sp",Math.min(1,Math.max(0,(vh-b.top)/(vh+b.height))).toFixed(3))});
  requestAnimationFrame(f)})();
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,n=+el.textContent,t0=performance.now();(function s(t){const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(k>=1?1:1-Math.pow(2,-10*k)));if(k<1)requestAnimationFrame(s)})(t0)}));
-document.querySelectorAll(".st dd").forEach(el=>{el.textContent=el.textContent.trim();co.observe(el)});
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,t0=performance.now();(function s(t){const n=+(el.dataset.v||el.textContent),k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(k>=1?1:1-Math.pow(2,-10*k)));if(k<1)requestAnimationFrame(s)})(t0)}));
+document.querySelectorAll(".st dd").forEach(el=>{el.textContent=el.textContent.trim();el.dataset.v=el.textContent;co.observe(el)});
 let lt=0;addEventListener("touchmove",e=>{const n=performance.now();if(n-lt<35)return;lt=n;const t=e.touches[0],s=document.createElement("span");s.className="spk";s.style.left=t.clientX+"px";s.style.top=t.clientY+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),700)},{passive:true});
 })();
 (()=>{
@@ -790,7 +790,7 @@ async function loadRemote(forcePull=false){
  else remote=apiData||pagesData;
  if(!remote)return false;
 
- const shouldAdopt=forcePull||!dirty||(migratedLegacy&&!explicitDirty&&remote.updatedAt>0)||(remote.updatedAt>state.updatedAt&&!explicitDirty);
+ const shouldAdopt=forcePull||!dirty||(!isOwner()&&!getToken()&&remote.updatedAt>state.updatedAt)||(migratedLegacy&&!explicitDirty&&remote.updatedAt>0)||(remote.updatedAt>state.updatedAt&&!explicitDirty);
  if(shouldAdopt){
   const prevSig=JSON.stringify({evU:state.evU,dEv:state.dEv,ctU:state.ctU,dCt:state.dCt,ph:state.ph,pU:state.pU,pD:state.pD,ov:state.ov});
   const nextSig=JSON.stringify({evU:remote.evU,dEv:remote.dEv,ctU:remote.ctU,dCt:remote.dCt,ph:remote.ph,pU:remote.pU,pD:remote.pD,ov:remote.ov});
@@ -1045,6 +1045,8 @@ addEventListener('keydown',e=>{
 
 function refreshAll(selCt){
  renderEv();applyEb();renderCt(!!selCt);renderPg();
+ const cStat=document.querySelector('#stats .st:nth-child(3) dd');
+ if(cStat){const cv=String(Math.max(0,allC.length-state.dCt.length+state.ctU.length));cStat.dataset.v=cv;cStat.textContent=cv;}
  if(!lb.hidden&&cur)lbRender();
  if(!pd.hidden&&cp)rd();
  updateSyncUI();
@@ -1054,6 +1056,8 @@ try{if(localStorage.getItem('bd_owner')==='1')document.body.classList.add('owner
 {const sg=document.querySelector('.sig');let tp=[];if(sg)sg.addEventListener('click',()=>{const n=Date.now();tp=tp.filter(x=>n-x<8000);tp.push(n);if(tp.length>=10){tp=[];openM(document.body.classList.contains('owner')?'out':'pw')}})}
 refreshAll(false);
 loadRemote(false);
+addEventListener('pageshow',e=>{if(e.persisted)loadRemote(false)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRemote(false)});
 })();
 const burger=$("#burger"),menu=$("#menu");
 function toggle(o){burger.classList.toggle("open",o);menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o)}
