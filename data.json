@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797911449017,
+  "updatedAt": 1797911505936,
   "evU": [
     {
       "t": "FUSION-2026-HACKATHON",
@@ -30,6 +30,12 @@
       "r": "IBM",
       "d": "",
       "img": "uploads/ct-1797911447556-v8adsy.jpg"
+    },
+    {
+      "n": "Salesforce Administration & App Builder",
+      "r": "Simplilearn",
+      "d": "",
+      "img": "uploads/ct-1797911504416-rwmsvc.jpg"
     }
   ],
   "dCt": [],
