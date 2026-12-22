@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1797910730226,
+  "updatedAt": 1797911449017,
   "evU": [
     {
       "t": "FUSION-2026-HACKATHON",
@@ -24,6 +24,12 @@
       "r": "AWS",
       "d": "",
       "img": "uploads/ct-1797910729106-rwdov7.jpg"
+    },
+    {
+      "n": "Customer Engagement Fundamentals",
+      "r": "IBM",
+      "d": "",
+      "img": "uploads/ct-1797911447556-v8adsy.jpg"
     }
   ],
   "dCt": [],
